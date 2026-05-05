@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>South Indian Restaurant</title>
+</head>
+<body style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; padding: 20px; background-color: #fffaf0; color: #4a2311;">
+
+    <h2 style="color: #c0392b;"> Banana Leaf Kitchen Queries</h2>
+
+    <div style="background: white; padding: 15px; margin-bottom: 20px; border-radius: 8px; border-left: 5px solid #f39c12; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">
+        <h3 style="margin-top: 0; color: #d35400;">1. Using order_by('price')</h3>
+        <p><em>Shows the full menu, starting from the most affordable items.</em></p>
+        <ul>
+            {% for item in full_menu %}
+                <li>
+                    <strong>{{ item.name }}</strong> 
+                    {% if item.is_veg %}
+                        <span style="color: green; font-size: 12px;"> (Veg)</span>
+                    {% else %}
+                        <span style="color: red; font-size: 12px;"> (Non-Veg)</span>
+                    {% endif %}
+                    - ₹{{ item.price }}
+                </li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    <div style="background: white; padding: 15px; margin-bottom: 20px; border-radius: 8px; border-left: 5px solid #c0392b; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">
+        <h3 style="margin-top: 0; color: #c0392b;">2. Using filter(is_veg=False)</h3>
+        <p><em>Shows ONLY the Non-Vegetarian specialties.</em></p>
+        <ul>
+            {% for item in non_veg_items %}
+                <li><strong>{{ item.name }}</strong> - ₹{{ item.price }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    <div style="background: white; padding: 15px; border-radius: 8px; border-left: 5px solid #8e44ad; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">
+        <h3 style="margin-top: 0; color: #8e44ad;">3. Using get(name="Hyderabadi Chicken Biryani")</h3>
+        <p><em>Grabs our exact crown jewel dish from the database.</em></p>
+        <p><strong>Result:</strong> {{ signature_biryani.name }} (₹{{ signature_biryani.price }})</p>
+    </div>
+
+</body>
+</html>
